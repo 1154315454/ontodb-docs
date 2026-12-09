@@ -21,7 +21,7 @@ ontodb-server --data-dir /data \
   --auth
 ```
 
-**统一约定：`7913` = TCP CLI（`--listen`）；`--pgwire` 可选且地址自定。**  
+**统一约定：`7913` = TCP CLI（`--listen`）；`--pgwire` 可选且地址自定。**
 不要假设「7913 一定是 PG」。若要把 PG wire 绑在 7913，须显式 `--pgwire 0.0.0.0:7913`，并避免与 `--listen` 抢同一地址。
 
 ## 关于 docker-compose 注释
@@ -30,9 +30,9 @@ ontodb-server --data-dir /data \
 
 ## 使用注意
 
-1. **语法仍是 OntoDB / OntoQL 子集**，不是完整 PostgreSQL 方言。  
-2. 启用 `--pgwire` 时务必开 `--auth`（`security_audit` 会检查）。  
-3. 驱动侧按简单查询路径验证；预处理/扩展以实测为准。  
+1. **语法仍是 OntoDB / OntoQL 子集**，不是完整 PostgreSQL 方言。
+2. 启用 `--pgwire` 时务必开 `--auth`（`security_audit` 会检查）。
+3. 驱动侧按简单查询路径验证；预处理/扩展以实测为准。
 4. BI 工具连上不等于支持全部 PG 系统目录。
 
 ```bash
@@ -41,14 +41,14 @@ psql "host=127.0.0.1 port=7915 user=alice"   # 端口=你传入的 --pgwire
 
 ## 验收
 
-1. 未加 `--pgwire` 时 `psql` 连 7913 失败（7913 仍是 CLI）。  
-2. 显式 `--pgwire` 后可执行简单 `SELECT`。  
-3. 开启 `--auth`；安全审计不因「pgwire 无认证」告警。  
+1. 未加 `--pgwire` 时 `psql` 连 7913 失败（7913 仍是 CLI）。
+2. 显式 `--pgwire` 后可执行简单 `SELECT`。
+3. 开启 `--auth`；安全审计不因「pgwire 无认证」告警。
 4. 复杂 PG 方言特性逐项实测，勿假设兼容。
 
 ## 与 Helm / Compose
 
-Helm 默认只加 `--listen`（7913 CLI），**不加** `--pgwire`。  
+Helm 默认只加 `--listen`（7913 CLI），**不加** `--pgwire`。
 Compose 注释可能误导——以进程 argv 为准。需要 BI 时在 values / compose command 中显式追加 `--pgwire`。
 
 JDBC URL 示例：`jdbc:postgresql://host:7915/ontodb`（端口=你的 `--pgwire`）。
@@ -62,5 +62,5 @@ JDBC URL 示例：`jdbc:postgresql://host:7915/ontodb`（端口=你的 `--pgwire
 
 ## 相关链接
 
-- [MySQL 协议](07-MySQL%20协议.md) · [连接到 OntoDB](../02-开始使用/05-连接到%20OntoDB%20服务器.md)
-- [CLI 命令](../08-工具/05-CLI%20命令.md)
+- [MySQL 协议](07-MySQL%20协议.md) · [连接到 OntoDB](../02-开始使用/06-连接到%20OntoDB%20服务器.md)
+- [CLI 命令](../08-工具/06-CLI%20命令.md)

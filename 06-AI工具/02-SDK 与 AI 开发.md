@@ -11,7 +11,7 @@ pip install ontodb
 ```python
 from ontodb import OntoDB
 
-db = OntoDB("http://localhost:7912", api_key="YOUR_KEY")
+db = OntoDB("http://localhost:7912", api_key='YOUR_KEY')
 rows = db.query("SELECT * FROM users LIMIT 10")
 db.insert_many("users", [{"name": "Bob", "age": 25}])
 ```
@@ -19,18 +19,18 @@ db.insert_many("users", [{"name": "Bob", "age": 25}])
 向量 / 混合：
 
 ```python
-db.execute("CREATE VECTOR INDEX ON documents (embedding) DIMENSIONS 128 METRIC cosine")
+db.execute("CREATE VECTOR INDEX ON documents (embedding) DIMENSION 128 METRIC cosine")
 hits = db.vector_search(
-    table="documents",
-    column="embedding",
+    table='documents',
+    column='embedding',
     vector=query_vec,
     top_k=5,
 )
 hits = db.hybrid_search(
-    table="documents",
-    vector_column="embedding",
+    table='documents',
+    vector_column='embedding',
     vector=query_vec,
-    sql_filter="category = 'search'",
+    sql_filter="SELECT * FROM documents WHERE category = 'search'",
     top_k=10,
 )
 ```

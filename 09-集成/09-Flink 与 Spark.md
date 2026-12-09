@@ -4,7 +4,7 @@
 
 ## 消费 CDC（Kafka）
 
-前置：[设置 CDC](../08-工具/02-数据同步/02-设置%20CDC.md)。事件 JSON 字段见 CDC 概述。
+前置：[设置 CDC](../08-工具/03-数据同步/02-设置%20CDC.md)。事件 JSON 字段见 CDC 概述。
 
 ### Flink SQL 示意
 
@@ -44,9 +44,9 @@ json_df = df.selectExpr("CAST(value AS STRING) AS payload")
 
 ## 反向：批量进 OntoDB
 
-1. Spark 产出 JSON/JSONL  
-2. 分批 `POST /api/import`（≤10000 行）或 SDK  
-3. 先保证 Ontology 已创建  
+1. Spark 产出 JSON/JSONL
+2. 分批 `POST /api/import`（≤10000 行）或 SDK
+3. 先保证 Ontology 已创建
 
 **无官方** `spark-ontodb` / `flink-ontodb` connector JAR——均属自研或通用 HTTP/Kafka。
 

@@ -17,7 +17,7 @@ results = db.sparql("""
 各语言 SDK 提供 `sparql(...)`；亦可经 HTTP 等价入口（见 OpenAPI / REST 文档）。OntoQL 侧还可：
 
 ```sql
-SELECT TRIPLE WHERE subject = "Drug::osi" LIMIT 20;
+SELECT TRIPLE WHERE subject = 'Drug::osi' LIMIT 20;
 ```
 
 ## 与 OntoQL / 图 API
@@ -45,7 +45,7 @@ curl -s http://127.0.0.1:7912/api/health
 curl -s http://127.0.0.1:7912/api/query   -H 'Content-Type: application/json'   -d '{"query":"SHOW CLASSES"}'
 ```
 
-生产启用 `--auth` 后为请求加 Bearer / API Key。TCP CLI：`ontodb-cli --host 127.0.0.1 --port 7913`。
+生产启用 `--auth` 后为请求加 Bearer / API Key。TCP CLI：`ontodb-cli -a 127.0.0.1:7913`。
 
 ## 交叉引用
 

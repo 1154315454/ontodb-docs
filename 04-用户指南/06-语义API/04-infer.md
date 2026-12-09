@@ -7,7 +7,7 @@
 | 字段 | 说明 |
 |------|------|
 | `query` | 内层 SELECT（推理事实范围） |
-| `rules` | 如 `["Prp-trp","Prp-inv"]`；空=七条规则全开 |
+| `rules` | 如 `["Prp-trp","Prp-inv"]`；空=默认 **8** 条（含 `StateReach`）：CaxSco/CaxEqc/PrpSpo/PrpEqp/PrpInv/PrpTrp/PrpSymp/StateReach |
 | `limit` | 页大小（默认 100，封顶 10000） |
 | `offset` | 偏移（默认 0） |
 
@@ -15,7 +15,7 @@
 
 ```json
 {
-  "query": "SELECT * FROM triples_view",
+  "query": "SELECT * FROM MyRelation",
   "rules": ["Cax-sco", "Prp-trp"],
   "limit": 100,
   "offset": 0
@@ -26,7 +26,7 @@
 
 `count`、`has_more`、`next_offset`、`rows`。
 
-> `query` 具体可写的 SELECT 形态依赖你的三元组/关系落地方式，请用小范围查询试跑。
+> **无 `triples_view`**：该名不是内置视图；`query` 须指向真实类/关系表。具体 SELECT 形态依赖三元组/关系落地方式，请用小范围查询试跑。
 
 ## 相关链接
 

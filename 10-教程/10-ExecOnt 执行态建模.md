@@ -30,9 +30,9 @@ python test_lake_pipeline_semantic.py
 
 关注：
 
-- 非法 `guard` 转移被拒写  
-- `caused_by` 事件链与传递闭包  
-- StateReach / explain 可达性  
+- 非法 `guard` 转移被拒写
+- `caused_by` 事件链与传递闭包
+- StateReach / explain 可达性
 
 ## 与 CDC
 

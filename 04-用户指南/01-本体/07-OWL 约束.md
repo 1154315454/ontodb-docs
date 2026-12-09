@@ -10,8 +10,8 @@ ALTER CLASS Drug DISJOINT WITH Disease;
 
 -- 继承
 ALTER CLASS Sensor EXTENDS Device;
--- 或创建时 SUBCLASS OF
-CREATE CLASS Sensor SUBCLASS OF Device;
+-- 独立类继承用 EXTENDS
+CREATE CLASS Sensor EXTENDS Device;
 
 -- 限制公理（解析器测试摘录）
 ALTER CLASS Protein RESTRICT MINCARDINALITY has_structure 1;

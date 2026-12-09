@@ -23,13 +23,13 @@ CREATE VECTOR INDEX ON Document (embedding)
 
 | 参数 | 默认（解析器） | 含义 |
 |------|----------------|------|
-| `METRIC` | cosine | cosine / l2 / ip 等 |
+| `METRIC` | cosine | cosine / l2 / `inner_product`（或 `dot`）/ tanimoto / hamming 等；**勿用 `ip`**（静默变 cosine） |
 | `DIMENSION` | **必填** | 向量维数，须与写入一致 |
 | `M` | 16 | 每层邻居数相关 |
 | `EF_CONSTRUCTION` | 200 | 构建期候选宽度 |
 | `EF_SEARCH` | （可建时指定） | 查询期候选宽度 |
 
-SDK 中偶见 `DIMENSIONS` / `DIM` 写法，以服务器解析器接受的关键字为准；生产脚本优先用 `DIMENSION`。
+解析器只接受 `DIMENSION`，不要写 `DIM` 或 `DIMENSIONS`。
 
 ## 查询
 
@@ -43,11 +43,11 @@ Python SDK：
 
 ```python
 db.vector_search(
-    table="documents",
-    column="embedding",
+    table='documents',
+    column='embedding',
     vector=[0.1, 0.2, 0.3],
     top_k=5,
-    filter_expr="year > 2020",  # 过滤列建议有标量索引
+    filter_expr='year > 2020',  # 过滤列建议有标量索引
 )
 ```
 
@@ -65,9 +65,9 @@ COMPACT VECTOR INDEX ON Document (embedding);
 
 ## 运维提示
 
-1. 维数变更 = 重建索引，勿混写不同维数。  
-2. 监控 `/metrics` 延迟与存储；召回异常时先查墓碑膨胀再调 `EF_SEARCH`。  
-3. 备份前 `POST /api/flush`。  
+1. 维数变更 = 重建索引，勿混写不同维数。
+2. 监控 `/metrics` 延迟与存储；召回异常时先查墓碑膨胀再调 `EF_SEARCH`。
+3. 备份前 `POST /api/flush`。
 4. 与 Living Data 联用时，高价值向量可优先驻留内存索引（见 Living Data 章）。
 
 ## 相关链接

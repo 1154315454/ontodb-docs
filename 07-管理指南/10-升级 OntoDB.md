@@ -4,10 +4,10 @@
 
 ## 升级前
 
-1. 阅读版本说明（如仓库内 `RELEASE_NOTES_*.md`）。  
-2. **完整备份**：`POST /api/backup` 或 Compose `docker compose run --rm backup`；保留 `manifest.json`。  
-3. 记录当前镜像 tag、Chart `appVersion`、ConfigMap/`.env`、`api_keys.json`。  
-4. 在预发用**生产备份副本**演练恢复：`--restore-from` 或 `RESTORE FROM '...'`。  
+1. 阅读版本说明（如仓库内 `RELEASE_NOTES_*.md`）。
+2. **完整备份**：`POST /api/backup` 或 Compose `docker compose run --rm backup`；保留 `manifest.json`。
+3. 记录当前镜像 tag、Chart `appVersion`、ConfigMap/`.env`、`api_keys.json`。
+4. 在预发用**生产备份副本**演练恢复：OntoQL `RESTORE FROM '...'` 或 `POST /api/restore`（**无** `ontodb-server --restore-from`）。
 5. 确认客户端 SDK / OntoQL 兼容性（语义 API、索引 DDL）。
 
 ## Docker Compose
@@ -55,5 +55,5 @@ helm upgrade ontodb ./deploy/helm/ontodb -n ontodb -f my-values.yaml \
 
 ## 相关链接
 
-- [生产检查清单](18-生产部署检查清单.md) · [备份概述](../08-工具/01-备份/01-备份概述.md)
+- [生产检查清单](18-生产部署检查清单.md) · [备份概述](../08-工具/02-备份/01-备份概述.md)
 - 产品仓库：<https://github.com/jianzhuguo/ontodb>

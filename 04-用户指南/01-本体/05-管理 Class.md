@@ -6,8 +6,8 @@ Class 是 OntoDB 的类型与实例容器：存储键、图顶点、向量文档
 
 ```sql
 CREATE CLASS Drug;
-CREATE CLASS EGFRInhibitor SUBCLASS OF Drug;
-CREATE CLASS ThirdGenEGFR SUBCLASS OF EGFRInhibitor;
+CREATE CLASS EGFRInhibitor EXTENDS Drug;
+CREATE CLASS ThirdGenEGFR EXTENDS EGFRInhibitor;
 
 -- 或批量
 CREATE ONTOLOGY pharma (

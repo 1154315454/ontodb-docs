@@ -1,5 +1,7 @@
 # expand
 
+> **企业版（Enterprise）**：默认 / 社区构建下本端点返回 **403**（`Enterprise Edition required`）。下文请求形态仅供企业版参考；社区版不可调用。社区可用：`trace` / `infer` / `path` / `explain`。
+
 `POST /api/semantic/expand` — 沿层级关系向上/向下展开，可附带同义关系与向量相似概念。
 
 ## 请求字段

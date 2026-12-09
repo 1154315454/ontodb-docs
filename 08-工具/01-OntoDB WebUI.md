@@ -28,22 +28,22 @@ npm run build
 # 将 dist/ 挂到静态托管或由服务器静态目录提供
 ```
 
-具体脚本名、代理配置以 `frontend/package.json` 与该目录 README 为准：  
+具体脚本名、代理配置以 `frontend/package.json` 与该目录 README 为准：
 <https://github.com/jianzhuguo/ontodb/tree/main/frontend>
 
 ## 与协议口的关系
 
-- 浏览器侧通常只打 **HTTP API**（`:7912`）。  
-- **TCP CLI（`--listen`，默认 7913）**、**PG wire（`--pgwire`）**、**MySQL wire（`--mysql`）** 面向 CLI/驱动，不替代 WebUI。  
+- 浏览器侧通常只打 **HTTP API**（`:7912`）。
+- **TCP CLI（`--listen`，默认 7913）**、**PG wire（`--pgwire`）**、**MySQL wire（`--mysql`）** 面向 CLI/驱动，不替代 WebUI。
 
 ## 安全注意
 
-1. 公网暴露前必须 `--auth`，并限制 CORS（`CORS_ORIGINS`）。  
-2. 勿在前端硬编码 Admin Key；用短期令牌或反向代理注入。  
+1. 公网暴露前必须 `--auth`，并限制 CORS（`CORS_ORIGINS`）。
+2. 勿在前端硬编码 Admin Key；用短期令牌或反向代理注入。
 3. 演示环境与生产环境分离数据目录。
 
 ## 相关链接
 
-- [HTTP REST](../09-集成/08-HTTP%20REST.md) · [CLI 概述](03-CLI%20概述.md)
+- [HTTP REST](../09-集成/08-HTTP%20REST.md) · [CLI 概述](04-CLI%20概述.md)
 - 产品仓库：<https://github.com/jianzhuguo/ontodb>
 - README：<https://github.com/jianzhuguo/ontodb/blob/main/README.zh.md>

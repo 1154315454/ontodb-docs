@@ -82,8 +82,8 @@ monitoring:
 
 ## 相关清单
 
-- 原始 YAML 清单（非 Helm）：[使用 Kubernetes](03-使用%20Kubernetes.md)  
-- 单机 Compose：[使用 Docker](01-使用%20Docker.md)  
+- 原始 YAML 清单（非 Helm）：[使用 Kubernetes](04-使用%20Kubernetes.md)
+- 单机 Compose：[使用 Docker](01-使用%20Docker.md)
 - Raft 未就绪前勿水平扩副本：[Raft 复制与高可用](09-Raft%20复制与高可用.md)
 
 ## 相关链接

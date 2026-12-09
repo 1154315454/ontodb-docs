@@ -50,7 +50,7 @@ curl -s http://127.0.0.1:7912/api/health
 curl -s http://127.0.0.1:7912/api/query   -H 'Content-Type: application/json'   -d '{"query":"SHOW CLASSES"}'
 ```
 
-生产启用 `--auth` 后为请求加 Bearer / API Key。TCP CLI：`ontodb-cli --host 127.0.0.1 --port 7913`。
+生产启用 `--auth` 后为请求加 Bearer / API Key。TCP CLI：`ontodb-cli -a 127.0.0.1:7913`。
 
 ## 交叉引用
 
@@ -61,7 +61,7 @@ curl -s http://127.0.0.1:7912/api/query   -H 'Content-Type: application/json'   
 
 ## 相关链接
 
-- [查询概述](../04-用户指南/05-查询与搜索/01-概述.md)
+- [查询概述](../04-用户指南/05-查询与搜索/00-概述.md)
 - [SPARQL](12-SPARQL.md) · [INFER 子句](../04-用户指南/05-查询与搜索/12-INFER%20子句.md)
 
 - 示例语句以解析器测试与实机为准。

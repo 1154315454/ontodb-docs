@@ -1,5 +1,7 @@
 # similar
 
+> **企业版（Enterprise）**：默认 / 社区构建下本端点返回 **403**（`Enterprise Edition required`）。下文请求形态仅供企业版参考；社区版不可调用。社区可用：`trace` / `infer` / `path` / `explain`。
+
 `POST /api/semantic/similar`
 
 在指定 **class（含类层次）** 上做向量相似检索，可用查询向量或锚点实体向量。
@@ -21,13 +23,13 @@
 ```bash
 curl -s http://127.0.0.1:7912/api/semantic/similar \
   -H 'Content-Type: application/json' \
-  -d '{
-    "class": "Document",
-    "column": "embedding",
-    "query_vector": [0.1, 0.2, 0.0],
-    "top_k": 5,
-    "filter": "category = \"database\""
-  }'
+  -d "{
+    \"class\": \"Document\",
+    \"column\": \"embedding\",
+    \"query_vector\": [0.1, 0.2, 0.0],
+    \"top_k\": 5,
+    \"filter\": \"category = 'database'\"
+  }"
 ```
 
 用实体锚点：

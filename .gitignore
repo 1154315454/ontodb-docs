@@ -22,6 +22,7 @@ Desktop.ini
 .env.*
 !.env.example
 *.local
+*.local.*
 
 # Logs & temp
 *.log

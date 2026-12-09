@@ -40,11 +40,11 @@ GRANT READ ON NAMESPACE _default TO analyst;
 
 ## 判定语义（速记）
 
-1. `_admin` 全放行  
-2. 显式 `REVOKE` 拒绝  
-3. `is_a` 继承：CLASS 授权默认覆盖子类；`ONLY` 收窄到类本身  
-4. 否则拒绝  
-5. 推理派生读：前提可读 ∧ 具备 `INFER`；explain 证据链脱敏  
+1. `_admin` 全放行
+2. 显式 `REVOKE` 拒绝
+3. `is_a` 继承：CLASS 授权默认覆盖子类；`ONLY` 收窄到类本身
+4. 否则拒绝
+5. 推理派生读：前提可读 ∧ 具备 `INFER`；explain 证据链脱敏
 
 管理面：HTTP `/api/admin/*`（用户/角色/授权/轮换）与 DDL（`ALTER USER` / `ROTATE TOKEN` / `SHOW GRANTS`）。
 

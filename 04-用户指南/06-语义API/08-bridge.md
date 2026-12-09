@@ -1,5 +1,7 @@
 # bridge
 
+> **企业版（Enterprise）**：默认 / 社区构建下本端点返回 **403**（`Enterprise Edition required`）。下文请求形态仅供企业版参考；社区版不可调用。社区可用：`trace` / `infer` / `path` / `explain`。
+
 `POST /api/semantic/bridge` — 跨本体 / ID 空间实体对齐。
 
 ## 请求字段

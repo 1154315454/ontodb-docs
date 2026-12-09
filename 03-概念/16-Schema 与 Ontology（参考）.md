@@ -23,7 +23,7 @@ CREATE ONTOLOGY shop (
   PROPERTY part_of DOMAIN Component RANGE Product
 );
 
-CREATE CLASS Sensor SUBCLASS OF Device;
+CREATE CLASS Sensor EXTENDS Device;
 ALTER CLASS Drug DISJOINT WITH Disease;
 ```
 
@@ -46,7 +46,7 @@ curl -s http://127.0.0.1:7912/api/health
 curl -s http://127.0.0.1:7912/api/query   -H 'Content-Type: application/json'   -d '{"query":"SHOW CLASSES"}'
 ```
 
-生产启用 `--auth` 后为请求加 Bearer / API Key。TCP CLI：`ontodb-cli --host 127.0.0.1 --port 7913`。
+生产启用 `--auth` 后为请求加 Bearer / API Key。TCP CLI：`ontodb-cli -a 127.0.0.1:7913`。
 
 ## 交叉引用
 

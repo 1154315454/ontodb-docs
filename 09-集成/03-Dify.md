@@ -1,5 +1,7 @@
 # Dify
 
+> **企业版端点提醒**：`ontodb_semantic_similar`（`/api/semantic/similar`）在默认 / 社区构建返回 **403**。社区工作流请用 query / vector / hybrid；企业版再加 similar。
+
 **无官方 OntoDB 适配器或插件。** 通过 Dify「自定义工具 / OpenAPI」对接 HTTP 即可。权威端点以实例 `GET /api/openapi.json` 为准。
 
 ## 推荐封装工具
@@ -10,7 +12,7 @@
 | `ontodb_query` | POST | `/api/query` |
 | `ontodb_vector_search` | POST | `/api/vector/search` |
 | `ontodb_hybrid` | POST | `/api/hybrid/query` |
-| `ontodb_semantic_similar` | POST | `/api/semantic/similar` |
+| `ontodb_semantic_similar` | POST | `/api/semantic/similar`（**企业版**；社区 403） |
 
 鉴权头：`Authorization: Bearer <KEY>` 或 `X-API-Key`。建议给 Dify 工作流使用 **ReadOnly** 或受限 ReadWrite 密钥，勿下发 Admin。
 
@@ -25,11 +27,11 @@
 
 ## 接入步骤
 
-1. 确认 `curl http://host:7912/api/health` 正常。  
-2. 拉取 OpenAPI：`GET /api/openapi.json`，按 Dify 要求裁剪后导入。  
-3. 配置 Base URL（经 Nginx 则用 `https://…`）与 API Key。  
-4. 在对话流中绑定工具；用一条已知文档做召回冒烟。  
-5. 观察限流（`ONTODB_RATE_LIMIT`）与错误日志。
+1. 确认 `curl http://host:7912/api/health` 正常。
+2. 拉取 OpenAPI：`GET /api/openapi.json`，按 Dify 要求裁剪后导入。
+3. 配置 Base URL（经 Nginx 则用 `https://…`）与 API Key。
+4. 在对话流中绑定工具；用一条已知文档做召回冒烟。
+5. 观察限流（`RATE_LIMIT_RPM` / `RATE_LIMIT_BURST`）与错误日志。
 
 ```bash
 curl -s http://127.0.0.1:7912/api/vector/search \
@@ -40,21 +42,21 @@ curl -s http://127.0.0.1:7912/api/vector/search \
 
 ## 验收
 
-1. Dify 工具能打通 `ontodb_health`。  
-2. 向量检索返回已知文档。  
-3. 错误密钥得到 401/403，而不是空结果。  
+1. Dify 工具能打通 `ontodb_health`。
+2. 向量检索返回已知文档。
+3. 错误密钥得到 401/403，而不是空结果。
 4. 限流触发时工作流有可读错误提示。
 
 ## 安全注意
 
-- 工具描述中勿嵌入真实 Admin 密钥。  
-- 对 `ontodb_query` 做语句前缀白名单（仅 SELECT / VECTOR SEARCH）。  
+- 工具描述中勿嵌入真实 Admin 密钥。
+- 对 `ontodb_query` 做语句前缀白名单（仅 SELECT / VECTOR SEARCH）。
 - 经 Nginx HTTPS 暴露时校验证书与 CORS。
 
 工作流超时建议大于 OntoDB `timeout`，并在失败分支记录请求 id。
 
 
-> 端口提醒：HTTP SDK/REST 用 **7912**；TCP CLI 用 **7913**（`--listen`）；`--pgwire` 可选且地址自定。
+> 端口提醒：HTTP SDK/REST 用 **7912**（须 `--http` / `SERVER_HTTP`）；TCP CLI 用 **7913**（`--listen`）；`--pgwire` 可选且地址自定。
 
 权威源码：<https://github.com/jianzhuguo/ontodb>。
 部署与生产说明见 `deploy/PRODUCTION.md`。

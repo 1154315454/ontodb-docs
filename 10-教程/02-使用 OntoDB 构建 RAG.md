@@ -19,11 +19,11 @@ python main.py
 
 ## 示例步骤（与 main.py 一致）
 
-1. `CREATE CLASS Document (id STRING, title STRING, content STRING, category STRING)`  
-2. `CREATE VECTOR INDEX ON Document (embedding) DIM 128 METRIC cosine`  
-3. 对每篇文档：`INSERT INTO Document SET ...` 后 `VECTOR INSERT ON Document (id) embedding [...]`  
-4. `POST /api/vector/search`，`top_k: 3`  
-5. 带 `filter: 'category = "database"'` 再搜一次  
+1. `CREATE ONTOLOGY ... (CLASS Document, PROPERTY id/title/content/category DOMAIN Document RANGE STRING)`
+2. `CREATE VECTOR INDEX ON Document (embedding) DIMENSION 128 METRIC cosine`
+3. 对每篇文档：`INSERT INTO Document SET ... , embedding = '[...]'`（向量为字符串列值）
+4. `POST /api/vector/search`，`top_k: 3`
+5. 带 `filter: "category = 'database'"` 再搜一次
 
 示例内 `text_to_embedding` 为 SHA256 占位；生产请换真实模型。
 
@@ -32,13 +32,13 @@ python main.py
 ```bash
 curl -s http://127.0.0.1:7912/api/vector/search \
   -H 'Content-Type: application/json' \
-  -d '{
-    "class": "Document",
-    "column": "embedding",
-    "query_vector": [0.1, 0.2],
-    "top_k": 3,
-    "filter": "category = \"search\""
-  }'
+  -d "{
+    \"class\": \"Document\",
+    \"column\": \"embedding\",
+    \"query_vector\": [0.1, 0.2],
+    \"top_k\": 3,
+    \"filter\": \"category = 'search'\"
+  }"
 ```
 
 ## SDK 版本
@@ -53,6 +53,6 @@ db = OntoDB("http://localhost:7912")
 
 ## 下一步
 
-- [高级 RAG](03-高级%20RAG.md) — subgraph / explain  
-- [混合搜索](05-混合搜索.md)  
+- [高级 RAG](03-高级%20RAG.md) — subgraph / explain
+- [混合搜索](05-混合搜索.md)
 - LangChain：`ontodb.ai.langchain.OntoDBVectorStore`

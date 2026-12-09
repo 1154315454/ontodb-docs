@@ -34,11 +34,11 @@ API Key 的 ReadWrite / Admin 档允许 `UPDATE`；只读角色不可写。
 
 ## 注意
 
-1. 更新带向量的对象后，确认向量列是否需同步 `VECTOR INSERT` / 专用更新。  
-2. 大量更新后可对向量索引 `COMPACT VECTOR INDEX`。  
-3. REQUIRED / OWL / guard 仍在写路径生效。  
-4. Living Data 场景下，更新访问可能影响价值分（若已启用 `value_scorer_enabled`）。  
-5. 属性 `DEFAULT` 在 UPDATE 省略列时的行为：**待核实**。  
+1. 更新带向量的对象后，确认向量列是否需同步 `UPDATE ... SET embedding = '[...]'`。
+2. 大量更新后可对向量索引 `COMPACT VECTOR INDEX`。
+3. REQUIRED / OWL / guard 仍在写路径生效。
+4. Living Data 场景下，更新访问可能影响价值分（若已启用 `value_scorer_enabled`）。
+5. 属性 `DEFAULT` 在 UPDATE 省略列时的行为：**待核实**。
 
 ```sql
 COMPACT VECTOR INDEX ON Document (embedding);
@@ -46,9 +46,9 @@ COMPACT VECTOR INDEX ON Document (embedding);
 
 ## 验收
 
-1. ReadOnly 密钥无法 UPDATE。  
-2. 违反 REQUIRED / OWL 的 UPDATE 被拒。  
-3. 向量列更新后检索结果反映新向量（或已 compact）。  
+1. ReadOnly 密钥无法 UPDATE。
+2. 违反 REQUIRED / OWL 的 UPDATE 被拒。
+3. 向量列更新后检索结果反映新向量（或已 compact）。
 4. Upsert 语法以目标版本测试用例为准，勿抄过期博客。
 
 并发更新同一 pk 时以服务器事务语义为准；应用层可用版本列做乐观锁（自行建模）。

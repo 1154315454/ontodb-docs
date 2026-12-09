@@ -29,7 +29,7 @@ curl -s http://127.0.0.1:7912/api/query \
 2. **REQUIRED / RANGE**：是否与写入载荷一致（STRING / INT64 / BOOL / …）。
 3. **索引**：向量列、NGRAM、标量索引是否已创建。
 4. **RBAC**：`SHOW GRANTS` 是否覆盖目标 Class（启用认证时）。
-5. **命名空间**：是否连错 NS（见 [命名空间](../01-命名空间.md)）。
+5. **命名空间**：是否连错 NS（见 [命名空间](../00-命名空间.md)）。
 6. **行数缓存**：`DROP` 后若仍列出死类，检查执行器是否刷新了 discovery 缓存（源码有相关路径）。
 
 ## 与 WebUI
@@ -53,7 +53,7 @@ curl -s http://127.0.0.1:7912/api/health
 curl -s http://127.0.0.1:7912/api/query   -H 'Content-Type: application/json'   -d '{"query":"SHOW CLASSES"}'
 ```
 
-生产启用 `--auth` 后为请求加 Bearer / API Key。TCP CLI：`ontodb-cli --host 127.0.0.1 --port 7913`。
+生产启用 `--auth` 后为请求加 Bearer / API Key。TCP CLI：`ontodb-cli -a 127.0.0.1:7913`。
 
 ## 交叉引用
 

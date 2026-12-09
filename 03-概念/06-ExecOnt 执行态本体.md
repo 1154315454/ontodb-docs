@@ -21,7 +21,7 @@
 
 ## StateReach 与 guard
 
-- **StateReach**：由迁移事实建图，BFS 求状态可达闭包，与 OWL 规则同宿主、同推导归因。  
+- **StateReach**：由迁移事实建图，BFS 求状态可达闭包，与 OWL 规则同宿主、同推导归因。
 - **guard**：迁移前置条件（DDL/OWL、字段比较、`EXISTS`、`BEFORE`/`PREV`），在**写入闸门**求值，失败则拒写。
 
 ## 边界
@@ -47,7 +47,7 @@ curl -s http://127.0.0.1:7912/api/health
 curl -s http://127.0.0.1:7912/api/query   -H 'Content-Type: application/json'   -d '{"query":"SHOW CLASSES"}'
 ```
 
-生产启用 `--auth` 后为请求加 Bearer / API Key。TCP CLI：`ontodb-cli --host 127.0.0.1 --port 7913`。
+生产启用 `--auth` 后为请求加 Bearer / API Key。TCP CLI：`ontodb-cli -a 127.0.0.1:7913`。
 
 ## 交叉引用
 

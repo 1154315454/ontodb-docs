@@ -1,5 +1,7 @@
 # MCP（Model Context Protocol）
 
+> **企业版端点提醒**：`semantic_similar` / `expand` 在默认 / 社区构建返回 **403**。MCP 工具表请区分社区可用（`explain` / `trace` / `infer` / `path`）与企业版。
+
 **OntoDB 无官方 MCP Server。** Agent 若需 MCP，请自建薄封装，将 HTTP API（`:7912`）暴露为 tools。不要把 TCP CLI（`:7913`）直接塞进 MCP——协议与会话模型都不匹配。
 
 ## 建议 Tools
@@ -11,7 +13,8 @@
 | `query(ontoql)` | `POST /api/query` |
 | `vector_search(...)` | `POST /api/vector/search` |
 | `hybrid_query(...)` | `POST /api/hybrid/query` |
-| `semantic_similar` / `expand` / `explain` | `/api/semantic/*` |
+| `semantic_explain` / `trace` / `infer` / `path` | `/api/semantic/*`（社区可用） |
+| `semantic_similar` / `expand` | `/api/semantic/*`（**企业版**；社区 403） |
 | `graph_neighbors(id)` | 图相关 HTTP / SDK |
 | `health()` | `GET /api/health` |
 
@@ -22,7 +25,7 @@
 ```python
 from ontodb import OntoDB
 
-db = OntoDB("http://localhost:7912", api_key="readonly-key")
+db = OntoDB("http://localhost:7912", api_key='readonly-key')
 
 def query(ontoql: str):
     return db.query(ontoql)
@@ -35,16 +38,18 @@ def vector_search(table: str, column: str, vector: list[float], top_k: int = 5):
 
 ## 安全
 
-- 只读 Agent → ReadOnly API Key  
-- 禁止默认暴露 `RESTORE` / `DROP` / Admin 接口  
-- 生产强制 TLS；CORS 勿用 `*`  
-- 对 Agent 输入的 OntoQL 做允许列表（仅 SELECT / VECTOR SEARCH 等）  
+> **权限实然行为（`auth.rs`）**：当前实现中 ReadOnly 放行**所有 GET**（含 `GET /api/admin/*`）以及以 `/query`、`/vector/search`、`/hybrid/query` 结尾的 POST；ReadWrite **仅拦截**路径含 `/admin` 的请求，因此 `POST /api/backup`、`/restore`、`/flush`、`/shutdown` 对 ReadWrite **可用**。勿把「ReadWrite 不能备份」当成现状。该矩阵可能日后收紧——Agent 侧仍应用 OntoQL 允许列表收窄能力。
+
+- 只读 Agent → ReadOnly API Key（并勿暴露 admin 读接口给 Agent）
+- 禁止默认暴露 `RESTORE` / `DROP` / backup / flush / shutdown
+- 生产强制 TLS；CORS 勿用 `*`
+- 对 Agent 输入的 OntoQL 做允许列表（仅 SELECT / VECTOR SEARCH 等）
 
 ## 验收
 
-1. MCP 客户端能调用 `health` 与只读 `query`。  
-2. 用 ReadOnly 密钥时写入 tool 失败。  
-3. OntoQL 允许列表拒绝 `DROP` / `RESTORE`。  
+1. MCP 客户端能调用 `health` 与只读 `query`。
+2. 用 ReadOnly 密钥时**写入** tool 失败（POST 非 query/search/hybrid）。
+3. OntoQL 允许列表拒绝 `DROP` / `RESTORE`。
 4. 生产经 HTTPS，密钥不进提示词明文。
 
 ## 与 LangChain / Dify 的分工

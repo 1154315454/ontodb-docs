@@ -29,13 +29,13 @@ OntoDB 用一套引擎覆盖这些能力：
 - **语义 API**：`/api/semantic/*` 九个端点（similar / trace / infer / expand / path / gap / bridge / subgraph / explain）
 - **ExecOnt**：过程、状态、迁移、事件成为一等本体公民（建模与记账，不调度）
 - **Living Data**：按访问价值衰减与分层，而非固定 TTL
-- **协议面**：HTTP（默认 `7912`）、TCP CLI（`--listen`，默认 `127.0.0.1:7913`）、可选 `--pgwire` / `--mysql`
+- **协议面**：HTTP（须 `--http` / `SERVER_HTTP`，常用 `7912`，**默认不监听**）、TCP CLI（`--listen`，默认 `127.0.0.1:7913`）、可选 `--pgwire` / `--mysql`
 
 ## 最小示例
 
 ```sql
 CREATE CLASS Device;
-CREATE CLASS Sensor SUBCLASS OF Device;
+CREATE CLASS Sensor EXTENDS Device;
 
 INSERT INTO Sensor (id, location, temperature)
 VALUES ('s1', 'lab-a', 23.5);
@@ -46,7 +46,7 @@ SELECT * FROM Device;
 VECTOR SEARCH ON documents (embedding) QUERY [0.1, 0.2] TOP 10;
 ```
 
-HTTP 默认入口：`POST http://127.0.0.1:7912/api/query`，JSON 体 `{"query":"..."}`。
+开启 HTTP 后常用入口：`POST http://127.0.0.1:7912/api/query`，JSON 体 `{"query":"..."}`（须先以 `--http 127.0.0.1:7912` 或 `SERVER_HTTP` 启动）。
 
 ## 生产规模参考
 

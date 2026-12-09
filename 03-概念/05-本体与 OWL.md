@@ -11,11 +11,11 @@ CREATE ONTOLOGY kb (
   PROPERTY smiles DOMAIN kb.Compound RANGE STRING
 );
 
-CREATE CLASS EGFRInhibitor SUBCLASS OF Drug;
+CREATE CLASS EGFRInhibitor EXTENDS Drug;
 ALTER CLASS Drug DISJOINT WITH Disease;
 ```
 
-类可 `SUBCLASS OF`；属性可声明 `inverseOf` / `transitive`；类可 `disjointWith`。
+独立类用 `EXTENDS`；`CREATE ONTOLOGY (...)` 内可用 `SUBCLASS OF`。属性可声明 `inverseOf` / `transitive`；类可 `disjointWith`。
 
 ## 规则摘要
 
@@ -44,7 +44,7 @@ curl -s http://127.0.0.1:7912/api/health
 curl -s http://127.0.0.1:7912/api/query   -H 'Content-Type: application/json'   -d '{"query":"SHOW CLASSES"}'
 ```
 
-生产启用 `--auth` 后为请求加 Bearer / API Key。TCP CLI：`ontodb-cli --host 127.0.0.1 --port 7913`。
+生产启用 `--auth` 后为请求加 Bearer / API Key。TCP CLI：`ontodb-cli -a 127.0.0.1:7913`。
 
 ## 交叉引用
 

@@ -38,8 +38,8 @@ CREATE ONTOLOGY kb (
 
 ```sql
 CREATE CLASS Device;
-CREATE CLASS Sensor SUBCLASS OF Device;
-CREATE CLASS TemperatureSensor SUBCLASS OF Sensor;
+CREATE CLASS Sensor EXTENDS Device;
+CREATE CLASS TemperatureSensor EXTENDS Sensor;
 ```
 
 HTTP：
@@ -53,7 +53,7 @@ curl -s http://127.0.0.1:7912/api/query \
 CLI（连 `--listen`，默认 `127.0.0.1:7913`）：
 
 ```bash
-ontodb-cli --host 127.0.0.1 --port 7913 -q "CREATE CLASS Device"
+ontodb-cli -a 127.0.0.1:7913 -q "CREATE CLASS Device"
 ```
 
 ## 创建后发生什么
@@ -65,7 +65,7 @@ ontodb-cli --host 127.0.0.1 --port 7913 -q "CREATE CLASS Device"
 | 查询展开 | 查父类自动含子类实例 |
 | 锚点 | 实例键形如 `{Class}::PK`，供图 / 向量 / 三元组共用 |
 
-这不是「只建表」：类可 `SUBCLASS OF` 形成分类体系；属性可后续声明 `INVERSE OF`、传递等特性。
+这不是「只建表」：独立 `CREATE CLASS` 用 `EXTENDS` 声明继承；在 `CREATE ONTOLOGY (...)` 内部可用 `SUBCLASS OF`。属性可后续声明 `INVERSE OF`、传递等特性。
 
 ## 相关链接
 

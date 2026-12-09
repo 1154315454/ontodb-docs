@@ -52,7 +52,7 @@
 | 现象 | 排查 |
 |------|------|
 | INSERT 被拒 | REQUIRED / RANGE / disjoint / guard |
-| 查父类无子类 | 是否 SUBCLASS OF / EXTENDS 成功 |
+| 查父类无子类 | 是否 `EXTENDS`（或 ONTOLOGY 内 `SUBCLASS OF`）成功 |
 | SHOW 看不到类 | 命名空间 / 权限 / 未提交 |
 | 与 SDK 字段不符 | DESCRIBE 对齐属性名 |
 

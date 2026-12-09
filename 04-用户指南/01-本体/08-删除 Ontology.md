@@ -55,10 +55,10 @@ curl -s http://127.0.0.1:7912/api/health
 curl -s http://127.0.0.1:7912/api/query   -H 'Content-Type: application/json'   -d '{"query":"SHOW CLASSES"}'
 ```
 
-生产启用 `--auth` 后为请求加 Bearer / API Key。TCP CLI：`ontodb-cli --host 127.0.0.1 --port 7913`。
+生产启用 `--auth` 后为请求加 Bearer / API Key。TCP CLI：`ontodb-cli -a 127.0.0.1:7913`。
 
 ## 相关链接
 
 - [创建 Ontology](02-创建%20Ontology.md) · [修改 Ontology](04-修改%20Ontology.md)
-- [备份概述](../../08-工具/01-备份/01-备份概述.md)
+- [备份概述](../../08-工具/02-备份/01-备份概述.md)
 - [关于本系列](01-关于本系列%20Ontology.md)

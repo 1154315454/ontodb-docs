@@ -66,6 +66,6 @@ curl -s http://127.0.0.1:7912/api/sparql \
 
 ## 相关链接
 
-- [SPARQL 概念](../../../03-概念/12-SPARQL.md)
+- [SPARQL 概念](../../03-概念/12-SPARQL.md)
 - 示例：<https://github.com/jianzhuguo/ontodb/tree/main/examples/knowledge-graph>
 - SDK：<https://github.com/jianzhuguo/ontodb/tree/main/sdk/python>
